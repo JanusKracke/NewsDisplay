@@ -1,0 +1,23 @@
+# Enforce internal username/password check
+authMethod: internal
+
+authInternalUsers:
+  # 1. ANONYMOUS VIEWERS: Allow anyone to read/watch without a password
+  - user: any
+    pass: 
+    permissions:
+      - action: read
+      - action: playback
+
+  # 2. OBS PUBLISHER: Require a password to broadcast to the server
+  - user: obs_streamer
+    pass: SuperSecurePassword123
+    permissions:
+      - action: publish
+
+# Define the paths explicitly
+paths:
+  all:
+    # This allows the publisher to push
+    # 'source' is the keyword for who is allowed to publish
+    source: publisher

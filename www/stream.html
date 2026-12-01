@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kik.com</title>
+    <style>
+        /* Remove default margins and hide scrollbars */
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000; /* Black background while loading */
+        }
+
+        /* Force the iframe to fill the entire screen */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe 
+        src="http://localhost:8888/live/mystream" 
+        allow="autoplay; fullscreen" 
+        allowfullscreen>
+    </iframe>
+    <script>
+
+        async function updateConfig() {
+  // fetch config from server
+  config = await fetch("/config").then(response => {
+    return response.json();
+  }).catch((error) => {
+    console.error("There has been a problem with your fetch operation:", error);
+    return null;
+  });
+  // handle no server response
+  if (config == null) {
+    console.log("No response from server when loading config.")
+    return
+  }
+  console.log("Fetched new config:", config)
+  if (config.stream == "false") {
+    window.location.href = "/";
+  }
+}
+// update every 30 seconds
+setInterval(updateConfig, 30*1000);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+
+services:
+  mainapp:
+    build: .
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - images:/images
+      - ./config.json:/config.json
+    command: sh -c 'chmod -R 777 /images && /NewsDisplay'
+
+  samba:
+    image: dperson/samba
+    restart: always
+    ports:
+      - "139:139"
+      - "445:445"
+    volumes:
+      - images:/mount/images
+    command: "-u 'admin;admin' -u 'newuser;newpassword' -s 'images;/mount/images;no;no;no;all;none'"
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mediamtx
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      # Mount your custom authentication rules into the container
+      - ./mediamtx.yml:/mediamtx.yml
+
+
+
+volumes:
+  images:
+    driver: local
