@@ -1,0 +1,10 @@
+[package]
+name = "NewsDisplay"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+chrono = "0.4.43"
+rocket = "0.5.1"
+serde_json = "1.0.149"
+sha2 = "0.11.0"

@@ -1,0 +1,25 @@
+
+services:
+  mainapp:
+    build: .
+    restart: always
+    ports:
+      - "8000:8000"
+    volumes:
+      - images:/images
+    command: sh -c 'chmod -R 777 /images && /NewsDisplay'
+
+  samba:
+    image: dperson/samba
+    restart: always
+    ports:
+      - "139:139"
+      - "445:445"
+    volumes:
+      - images:/mount/images
+    command: "-u 'admin;admin' -u 'newuser;newpassword' -s 'images;/mount/images;no;no;no;all;none'"
+
+
+volumes:
+  images:
+    driver: local

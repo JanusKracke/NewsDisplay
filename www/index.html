@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image File Server</title>
+    <script src="script.js" defer></script>
+</head>
+<body style="background-color: black; margin: auto; overflow: hidden;">
+    <div id="fullscreen_div" >
+        <div class="slideshow-container" id="images" style="width: 100vw; height: 100vh;"></div>
+
+        <div id="slide counter" style="position: absolute; bottom: 20px; right: 20px; color: white; font-size: 18px;"></div>
+    </div>
+</body>
+<script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/serviceworker.js')
+        .then(function(registration) {
+            console.log('Service Worker registered with scope:', registration.scope);
+        })
+        .catch(function(error) {
+            console.log('Service Worker registration failed:', error);
+        });
+    }
+</script>
+<style>
+    body {cursor: none;}
+</style>
+</html>
